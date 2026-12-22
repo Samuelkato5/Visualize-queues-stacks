@@ -2,113 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Elementary Sorting Quiz · Class 9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 12 quiz: graph representations</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1b2133;--mute:#586177;--line:#d9deea;--acc:#1d4ed8;--ok:#0f6b37;--okbg:#e6f5ec;--bad:#b42318;--badbg:#fdecea;--note:#eaf0ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141c;--card:#1a1f2e;--ink:#e8ebf4;--mute:#a1a9bd;--line:#2d3449;--acc:#7da3ff;--ok:#6bd694;--okbg:#12301f;--bad:#ff8f86;--badbg:#3a1b19;--note:#1b2644;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11141c;--card:#1a1f2e;--ink:#e8ebf4;--mute:#a1a9bd;--line:#2d3449;--acc:#7da3ff;--ok:#6bd694;--okbg:#12301f;--bad:#ff8f86;--badbg:#3a1b19;--note:#1b2644;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:1.6rem;margin:.2em 0}
-.sub{color:var(--mute);margin:0 0 14px}
-.note{background:var(--note);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;margin:0 0 16px}
-.note b{display:block;margin-bottom:2px}
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-#score{font-weight:600;flex:1;min-width:160px}
-button{font:inherit;cursor:pointer}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px}
-.btn.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
-.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.n{font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--acc);text-transform:uppercase}
-.q{margin:.25em 0 .8em;font-weight:600}
-.opts{display:grid;gap:8px}
-.o{display:flex;gap:10px;text-align:left;width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px 12px}
-.o:hover:not(:disabled){border-color:var(--acc)}
-.o:disabled{cursor:default;color:var(--ink);opacity:1}
-.m{width:1.2em;flex:none;font-weight:700}
-.o.ok{border-color:var(--ok);background:var(--okbg)}
-.o.bad{border-color:var(--bad);background:var(--badbg)}
-.fb{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--note);font-size:.94rem}
-.fb.good{background:var(--okbg)}
-.fb.miss{background:var(--badbg)}
-.fb b{margin-right:6px}
-#final{font-weight:600;padding:14px;border-radius:12px;background:var(--note);border:1px solid var(--line)}
+:root{--bg:#fff;--ink:#1c2130;--blue:#2457c5;--node:#f8e3ef;--edge:#b03a82;--line:#cdd2dd;--ok:#dff3e4;--bad:#fbe0de;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#151925;--ink:#e9ecf4;--blue:#86a9ff;--node:#46233a;--edge:#ef8fc4;--line:#3a4155;--ok:#1d4029;--bad:#4d2524;color-scheme:dark}}
+body{margin:0 auto;max-width:640px;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{margin:0;border-bottom:4px solid var(--blue);padding-bottom:8px;font-size:1.6rem}
+svg{width:100%;height:auto;margin:16px 0}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0}
+legend{float:left;width:100%;font-weight:600;margin-bottom:8px}
+label{display:block;clear:both;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.ok{background:var(--ok)}.bad{background:var(--bad)}
+button{font:inherit;padding:10px 18px;margin-right:8px;border:1px solid var(--blue);border-radius:6px;background:transparent;color:var(--blue);cursor:pointer}
+#score{font-weight:700;font-size:1.2rem}
 </style>
 </head>
 <body>
-<main>
-<h1>Elementary Sorting Quiz</h1>
-<p class="sub">Advanced Data Structures · Class 9 (Week 12) · 20 questions on insertion, selection and bubble sort</p>
-<div class="note"><b>Before you start</b>
-Running input: Alice 72, Bob 72, Charlie 58, Dave 85, Eve 79. Sorted: Charlie, Alice, Bob, Eve, Dave. Nearly sorted: Charlie, Alice, Bob, Dave, Eve. Reversed: Dave, Eve, Alice, Bob, Charlie.
-Counting conventions from the slides: a failing comparison counts; each shift or swap counts once; self-swaps aren’t counted; selection’s minimum uses a strict &lt;.</div>
-<div class="bar"><span id="score" aria-live="polite"></span><button class="btn" id="all" type="button">Reveal all answers</button><button class="btn p" id="reset" type="button">Reset</button></div>
-<div class="prog"><i id="pg"></i></div>
-<div id="list"></div>
-<div id="final" hidden></div>
-</main>
+<h1>Class 12: graph representations</h1>
+<p>Five questions, one mark each. A blank question scores zero.</p>
+<svg viewBox="0 0 400 220" role="img" aria-label="Map of seven places and nine weighted roads">
+<g stroke="var(--line)" stroke-width="2"><path d="M40 50L140 25L320 80L110 120L40 50L40 190L110 120L270 190L40 190M270 190H370"/></g>
+<g fill="var(--ink)" font-size="13" text-anchor="middle"><text x="88" y="33">2</text><text x="232" y="46">8</text><text x="220" y="94">3</text><text x="83" y="84">1</text><text x="30" y="124">5</text><text x="85" y="160">2</text><text x="197" y="149">6</text><text x="155" y="185">2</text><text x="320" y="185">3</text></g>
+<g fill="var(--node)" stroke="var(--edge)"><circle cx="40" cy="50" r="23"/><circle cx="140" cy="25" r="23"/><circle cx="320" cy="80" r="23"/><circle cx="110" cy="120" r="23"/><circle cx="40" cy="190" r="23"/><circle cx="270" cy="190" r="23"/><circle cx="370" cy="190" r="23"/></g>
+<g fill="var(--ink)" font-size="12" text-anchor="middle"><text x="40" y="54">Gate</text><text x="140" y="29">Home</text><text x="320" y="84">Market</text><text x="110" y="124">Garden</text><text x="40" y="194">Park</text><text x="270" y="194">Pond</text><text x="370" y="194">Stall</text></g>
+</svg>
+<form id="quiz"></form>
+<button id="check">Check answers</button><button id="reset">Try again</button>
+<p id="score" aria-live="polite"></p>
 <script>
-// Each entry: [question, [correct answer first, then 3 wrong ones], explanation]. Options are shuffled when the page builds.
+// [question, options, correct index, explanation]
 const Q=[
-["What does the sorting contract require of a sort’s output?",["A permutation of the input (nothing lost or added) with keys non-decreasing","The records in name order, whatever the scores","Only the keys, sorted, with the names dropped","Every pair of equal keys must be reordered"],"The output must hold the same records, and each key must be at most the next. The contract says nothing about how ties are ordered."],
-["In the record (Alice, 72), sorted by score, which part is the key and which is the payload?",["The score is the key; the name is the payload","The name is the key; the score is the payload","Both are keys","Neither: a record has no key"],"The key is what we compare and sort by (the score). The payload (the name) rides along. When a record moves, the whole record moves."],
-["Alice 72 and Bob 72 are tied. Under the sorting contract alone, which outputs are legal?",["Both: Alice before Bob and Bob before Alice","Only Alice before Bob","Only Bob before Alice","Neither: tied keys make the output invalid"],"Both keep the keys non-decreasing (58, 72, 72, 79, 85). The two legal outputs differ only in the tie. Stability is the extra promise that picks the input order."],
-["What does it mean for a sort to be stable?",["Equal keys keep the order they had in the input","It uses only a few extra variables","It makes the same number of comparisons on every input","It never slows down on partly sorted input"],"Stable means Alice stays before Bob when both score 72 and Alice came first. It is a property of the method over every input, not of one lucky output."],
-["What makes a sort in place?",["It rearranges records inside the one array, using only a few extra variables such as current, i and j","It copies the records into a second array, sorts that, and copies back","It never moves a record","It only works if the input is already sorted"],"Insertion, selection and bubble all work inside the one array. Merge sort (Class 10) will need a second array."],
-["The running input is Alice 72, Bob 72, Charlie 58, Dave 85, Eve 79. How many strict inversions (I) does it have?",["3","2","4","5"],"An inversion is a pair where the earlier key is larger: (Alice, Charlie), (Bob, Charlie) and (Dave, Eve). That is 3. Alice and Bob don’t count, because equal keys never invert."],
-["Insertion sort: what is true before step i?",["The prefix arr[0:i] is sorted (not necessarily in final positions)","arr[0:i] holds the i smallest records, each in its final place","The whole array is already sorted","The suffix arr[i:] is sorted"],"Step i inserts the next record into the sorted prefix by shifting larger records right. The “final places” statement belongs to selection sort, not insertion."],
-["Why does insertion sort keep Alice before Bob (both 72)?",["Its test is a strict &gt;: 72 &gt; 72 is false, so an equal key never shifts past","It swaps equal keys twice","It sorts the names first","It only compares the first and last records"],"The scan stops at an equal key, so equal records never cross. If the test were ≥, equal keys would shift past each other and stability would break."],
-["Insertion sort on the running input, counting each failing comparison. What are the totals?",["6 comparisons, 3 shifts","5 comparisons, 3 shifts","6 comparisons, 6 shifts","10 comparisons, 3 shifts"],"By step: i = 1 gives 1 compare and 0 shifts; i = 2 gives 2 and 2; i = 3 gives 1 and 0; i = 4 gives 2 and 1. Total 6 comparisons, 3 shifts. That is I = 3 shifts, plus 3 failing compares (steps 1, 3 and 4)."],
-["Insertion sort on the reversed input (Dave 85, Eve 79, Alice 72, Bob 72, Charlie 58). Comparisons and shifts?",["10 comparisons, 9 shifts","9 comparisons, 9 shifts","10 comparisons, 10 shifts","4 comparisons, 0 shifts"],"I = 9 because the two 72s never invert, so there are 9 shifts. Exactly one step stops on a failing compare (when Bob meets Alice’s 72), so 9 + 1 = 10 comparisons."],
-["Which pair of counts both equal the inversion count I?",["Insertion’s shifts and bubble’s swaps","Insertion’s comparisons and bubble’s comparisons","Selection’s comparisons and selection’s swaps","Insertion’s shifts and selection’s swaps"],"Each shift (insertion) or adjacent swap (bubble) removes exactly one inversion. On the running input I = 3, so both are 3. Selection’s swaps are different: 2 on the running input."],
-["What does each pass of selection sort do?",["Scans the unsorted suffix for the minimum key and swaps it into position i","Compares neighbouring records and swaps any pair that is out of order","Takes the next record and shifts larger records right to make room","Copies the array and merges two sorted halves"],"Before pass i, arr[0:i] holds the i smallest records, each in its final place. Unlike insertion’s prefix, selection’s prefix never changes again."],
-["For five records, how many comparisons does selection sort make?",["Always 10 (4 + 3 + 2 + 1), whatever the input order","Fewer on sorted input, because it can stop early","Exactly I, the inversion count","Between 4 and 10, depending on how sorted the input is"],"Every pass scans the whole remaining suffix, so existing order doesn’t help. Only the swap count changes: 0, 1, 2, 3 across the sorted, nearly sorted, running and reversed inputs."],
-["On the running input, selection sort’s pass 0 swaps Charlie from index 2 to index 0. What happens to the tied 72s?",["Bob ends up before Alice: the tie crossed, so selection is not stable","They keep their input order: Alice before Bob","Nothing: selection never moves records with equal keys","They are merged into one record because their keys are equal"],"Swap(0,2) turns Alice, Bob, Charlie into Charlie, Bob, Alice. The keys stay non-decreasing, but the long swap jumped Charlie over the pair and crossed the tie."],
-["Selection sort (strict &lt; for the minimum) on [Bob 72, Alice 72, Charlie 58]. What is the array after the first pass?",["Charlie 58, Alice 72, Bob 72","Charlie 58, Bob 72, Alice 72","Bob 72, Alice 72, Charlie 58","Alice 72, Bob 72, Charlie 58"],"The minimum is Charlie 58 at index 2, so swap(0,2) gives [C58, A72, B72]. The input had Bob before Alice and the output has Alice before Bob: the tie crossed."],
-["What does one pass of bubble sort do?",["Compares adjacent pairs left to right (strict &gt;) and swaps out-of-order pairs, so the largest key bubbles right","Scans the suffix for the minimum and swaps it into position i","Takes the next record and shifts larger records right to open a gap","Splits the array in half and sorts each half separately"],"Each pass grows a sorted suffix on the right. On the running input, pass 1 makes 4 comparisons and 2 swaps. Equal keys never swap, which is why bubble is stable."],
-["What does a pass with no swaps tell bubble sort?",["Every adjacent pair is in order, so the array is sorted and it can stop early","Nothing: it must still run every remaining pass","The array is in reverse order","The input contains duplicate keys"],"A no-swap pass is a certificate that the array is sorted. On sorted input bubble does one pass: 4 comparisons and 0 swaps, its cheapest case."],
-["Bubble sort on the running input. What are the totals?",["9 comparisons, 3 swaps","6 comparisons, 3 swaps","10 comparisons, 3 swaps","9 comparisons, 9 swaps"],"Pass 1: 4 compares, 2 swaps. Pass 2: 3 compares, 1 swap. Pass 3: 2 compares, 0 swaps, so it stops. Total 9 comparisons and 3 swaps (= I). Insertion needed only 6 comparisons on the same input."],
-["On nearly sorted input, which sort is the cheapest choice that is also stable?",["Insertion sort: 4 comparisons on sorted, 5 on nearly sorted","Selection sort: its comparisons drop on sorted input","Bubble sort: it always beats insertion on comparisons","All three cost the same on every input"],"Insertion’s cost follows the disorder in the input. Bubble adds nothing to insertion: same stability, same response to existing order, more comparisons (9 against 6 on the running input). Insertion loses only when the input is far from sorted: on the reversed input it makes 10 comparisons and 9 shifts."],
-["When might selection sort be the right choice?",["When moving a record is the expensive part and you can give up stability","When equal keys must keep their input order","When the input is nearly sorted and you want the fewest comparisons","When you can afford a second array as large as the input"],"Selection moves at most one record per pass, although its comparisons are fixed (10 for five records). Python’s sorted() is stable and is a hybrid: insertion sort on short or nearly sorted runs, merging for the rest (Class 10)."]
-];
-const $=s=>document.querySelector(s),list=$("#list");
-let S=[],C=[];
-function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function build(){
-  list.textContent="";C=[];S=Q.map(()=>({done:false,ok:false,pick:null}));
-  Q.forEach((q,n)=>{
-    const o=shuffle(q[1].map((t,i)=>({t,c:i===0}))),b=[],card=h("section","card");
-    card.append(h("div","n","Question "+(n+1)),h("p","q",q[0]));
-    const w=h("div","opts");
-    o.forEach((x,k)=>{const e=h("button","o");e.type="button";e.append(h("span","m"),h("span","",x.t));e.onclick=()=>answer(n,k);w.append(e);b.push(e)});
-    const fb=h("div","fb");fb.hidden=true;fb.append(h("b"),h("span","",q[2]));
-    card.append(w,fb);list.append(card);C.push({o,b,fb});
+["A simple undirected graph has 8 nodes and 11 edges. How many items does its adjacency list store, counting list heads?",["19","30","22","64"],1,"|V| + 2|E| = 8 + 22 = 30."],
+["A directed graph has edges p→q, p→r, q→r and r→s. What are the in-degree and out-degree of r?",["In 1, out 2","In 3, out 0","In 2, out 1","In 2, out 2"],2,"Edges from p and q enter r; one edge leaves to s."],
+["On the map, what is the weight of the lightest path from Home to Pond?",["7 minutes","9 minutes","8 minutes","17 minutes"],0,"Home, Gate, Garden, Park, Pond: 2 + 1 + 2 + 2 = 7."],
+["A graph has 1000 nodes and node u has 3 neighbours. How much is read to list them?",["Matrix 3 cells, list 3 entries","Matrix 1 cell, list 1000 entries","Matrix 1000000 cells, list 3 entries","Matrix 1000 cells, list 3 entries"],3,"The matrix scans a row of |V| cells; the list reads deg(u) entries."],
+["Which of these is a cycle on the map?",["Gate, Garden, Gate","Gate, Garden, Park, Gate","Gate, Home, Market, Garden","Gate, Home, Pond, Gate"],1,"It is closed, has three distinct nodes and uses real roads."]];
+const form=document.getElementById('quiz'),score=document.getElementById('score');
+form.innerHTML=Q.map((q,i)=>`<fieldset><legend>${i+1}. ${q[0]}</legend>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${'ABCD'[j]}. ${o}</label>`).join('')}<p hidden>${q[3]}</p></fieldset>`).join('');
+document.getElementById('check').onclick=()=>{
+  let n=0;
+  form.querySelectorAll('fieldset').forEach((f,i)=>{
+    const inputs=f.querySelectorAll('input');
+    inputs.forEach((r,j)=>{
+      r.parentElement.className=j===Q[i][2]?'ok':r.checked?'bad':'';
+      r.disabled=true;
+    });
+    if(inputs[Q[i][2]].checked)n++;
+    f.querySelector('p').hidden=false;
   });
-  update();
-}
-function answer(n,k){if(S[n].done)return;S[n]={done:true,ok:C[n].o[k].c,pick:k};paint(n);update()}
-function paint(n){
-  const c=C[n],s=S[n];
-  c.b.forEach((e,i)=>{e.disabled=true;e.classList.toggle("ok",c.o[i].c);e.classList.toggle("bad",s.pick===i&&!c.o[i].c);e.firstChild.textContent=c.o[i].c?"✓":s.pick===i?"✗":""});
-  c.fb.hidden=false;c.fb.className="fb"+(s.pick==null?"":s.ok?" good":" miss");
-  c.fb.firstChild.textContent=s.pick==null?"Answer.":s.ok?"Correct.":"Not quite.";
-}
-function update(){
-  const d=S.filter(s=>s.done).length,a=S.filter(s=>s.pick!=null).length,k=S.filter(s=>s.ok).length,f=$("#final");
-  $("#score").textContent="Answered "+a+" of "+Q.length+" · Correct "+k;
-  $("#pg").style.width=(d/Q.length*100)+"%";
-  f.hidden=d<Q.length;
-  if(d===Q.length)f.textContent=a===Q.length?"Finished: "+k+" / "+Q.length+". "+(k===Q.length?"Perfect score. You’ve got elementary sorting.":"Read the explanations for the ones you missed, then press Reset to retry with shuffled options."):"Answers revealed. You answered "+a+" and got "+k+" right. Press Reset to try again.";
-}
-$("#all").onclick=()=>{S.forEach((s,n)=>{if(!s.done){s.done=true;paint(n)}});update()};
-$("#reset").onclick=()=>{build();window.scrollTo({top:0,behavior:"smooth"})};
-build();
+  score.textContent=`Score: ${n} / ${Q.length}`;
+};
+document.getElementById('reset').onclick=()=>{
+  form.reset();score.textContent='';
+  form.querySelectorAll('input').forEach(r=>{r.disabled=false;r.parentElement.className=''});
+  form.querySelectorAll('p').forEach(p=>p.hidden=true);
+};
 </script>
 </body>
 </html>
